@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ledger — Entry Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div id="page-login" class="page active">
+  <div class="login-wrap">
+    <div class="login-logo">
+      <span class="login-logo-mark">L</span>
+      <div>
+        <div class="login-title">LEDGER</div>
+        <div class="login-sub">Entry Management System</div>
+      </div>
+    </div>
+    <form id="form-login" class="login-form" novalidate>
+      <div class="field-group">
+        <label for="login-username" class="field-label">Username</label>
+        <input type="text" id="login-username" class="field-input" autocomplete="username" placeholder="Enter username" />
+        <span class="field-error" id="err-login-username"></span>
+      </div>
+      <div class="field-group">
+        <label for="login-password" class="field-label">Password</label>
+        <input type="password" id="login-password" class="field-input" autocomplete="current-password" placeholder="Enter password" />
+        <span class="field-error" id="err-login-password"></span>
+      </div>
+      <div id="login-global-error" class="alert-error hidden"></div>
+      <button type="submit" class="btn btn-primary btn-full" id="btn-login">
+        <span class="btn-text">Sign In</span>
+        <span class="btn-loader hidden"></span>
+      </button>
+    </form>
+  </div>
+</div>
+
+<div id="page-app" class="page">
+
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <span class="sidebar-logo-mark">L</span>
+        <span class="sidebar-logo-text">LEDGER</span>
+      </div>
+      <button class="sidebar-close" id="btn-sidebar-close" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="nav-list">
+      <li><button class="nav-btn active" data-tab="entry">
+        <span class="nav-icon">⊞</span> New Entry
+      </button></li>
+      <li><button class="nav-btn" data-tab="history">
+        <span class="nav-icon">☰</span> History
+      </button></li>
+      <li><button class="nav-btn" data-tab="rates">
+        <span class="nav-icon">◈</span> Rates Config
+      </button></li>
+    </ul>
+    <div class="sidebar-footer">
+      <div class="sidebar-user" id="sidebar-username">—</div>
+      <button class="btn btn-ghost btn-sm" id="btn-logout">Logout</button>
+    </div>
+  </nav>
+
+  <div class="main-content">
+    <header class="topbar">
+      <button class="topbar-menu" id="btn-sidebar-open" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="topbar-title" id="topbar-title">New Entry</div>
+      <div class="topbar-date" id="topbar-date"></div>
+    </header>
+
+    <section class="tab-panel active" id="tab-entry">
+      <div class="panel-inner">
+        <div class="section-header">
+          <h2 class="section-title">Create Entry</h2>
+          <p class="section-desc">Enter total values for the selected date range.</p>
+        </div>
+
+        <form id="form-entry" novalidate>
+          <div class="card">
+            <div class="card-title">Date Range</div>
+            <div class="grid-2">
+              <div class="field-group">
+                <label class="field-label" for="start-date">Start Date <span class="req">*</span></label>
+                <input type="date" id="start-date" class="field-input" />
+                <span class="field-error" id="err-start-date"></span>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="end-date">End Date <span class="req">*</span></label>
+                <input type="date" id="end-date" class="field-input" />
+                <span class="field-error" id="err-end-date"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Entry Values</div>
+            <div class="grid-3">
+              <div class="field-group">
+                <label class="field-label" for="f-awak">Awak</label>
+                <input type="number" id="f-awak" class="field-input" min="0" step="any" placeholder="0" />
+                <span class="field-error" id="err-awak"></span>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="f-jawak">Jawak</label>
+                <input type="number" id="f-jawak" class="field-input" min="0" step="any" placeholder="0" />
+                <span class="field-error" id="err-jawak"></span>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="f-varning">Varning</label>
+                <input type="number" id="f-varning" class="field-input" min="0" step="any" placeholder="0" />
+                <span class="field-error" id="err-varning"></span>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="f-dock-awak">Dock Awak</label>
+                <input type="number" id="f-dock-awak" class="field-input" min="0" step="any" placeholder="0" />
+                <span class="field-error" id="err-dock-awak"></span>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="f-dock-jawak">Dock Jawak</label>
+                <input type="number" id="f-dock-jawak" class="field-input" min="0" step="any" placeholder="0" />
+                <span class="field-error" id="err-dock-jawak"></span>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="f-checkbox">Checkbox</label>
+                <input type="number" id="f-checkbox" class="field-input" min="0" step="any" placeholder="0" />
+                <span class="field-error" id="err-checkbox"></span>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="f-panni">Panni</label>
+                <input type="number" id="f-panni" class="field-input" min="0" step="any" placeholder="0" />
+                <span class="field-error" id="err-panni"></span>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="f-potti5">Potti (Rs. 5)</label>
+                <input type="number" id="f-potti5" class="field-input" min="0" step="any" placeholder="0" />
+                <span class="field-error" id="err-potti5"></span>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="f-potti10">Potti (Rs. 10)</label>
+                <input type="number" id="f-potti10" class="field-input" min="0" step="any" placeholder="0" />
+                <span class="field-error" id="err-potti10"></span>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="f-solapur">Solapur</label>
+                <input type="number" id="f-solapur" class="field-input" min="0" step="any" placeholder="0" />
+                <span class="field-error" id="err-solapur"></span>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="f-kishan">Kishan Dock Awak</label>
+                <input type="number" id="f-kishan" class="field-input" min="0" step="any" placeholder="0" />
+                <span class="field-error" id="err-kishan"></span>
+              </div>
+            </div>
+
+            <div class="other-section">
+              <div class="grid-2">
+                <div class="field-group">
+                  <label class="field-label" for="f-other">Other</label>
+                  <input type="number" id="f-other" class="field-input" min="0" step="any" placeholder="0" />
+                  <span class="field-error" id="err-other"></span>
+                </div>
+                <div class="field-group" id="other-price-wrap" style="display:none;">
+                  <label class="field-label" for="f-other-price">Other — Price per unit <span class="req">*</span></label>
+                  <input type="number" id="f-other-price" class="field-input" min="0" step="any" placeholder="Enter price per unit" />
+                  <span class="field-hint">Required when Other value &gt; 0</span>
+                  <span class="field-error" id="err-other-price"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-preview" id="preview-card" style="display:none;">
+            <div class="card-title">Preview Totals</div>
+            <div class="totals-grid">
+              <div class="total-item total-private">
+                <div class="total-label">Private Total</div>
+                <div class="total-value" id="prev-private">₹ 0.00</div>
+              </div>
+              <div class="total-item total-public">
+                <div class="total-label">Public Total</div>
+                <div class="total-value" id="prev-public">₹ 0.00</div>
+              </div>
+              <div class="total-item total-commission">
+                <div class="total-label">Commission</div>
+                <div class="total-value" id="prev-commission">₹ 0.00</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="entry-global-error" class="alert-error hidden"></div>
+          <div id="entry-success" class="alert-success hidden"></div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="btn-preview">Preview Totals</button>
+            <button type="submit" class="btn btn-primary" id="btn-submit-entry">
+              <span class="btn-text">Save Entry</span>
+              <span class="btn-loader hidden"></span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-history">
+      <div class="panel-inner">
+        <div class="section-header">
+          <h2 class="section-title">Entry History</h2>
+          <p class="section-desc">View and filter all recorded entries.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Filter by Date Range</div>
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label" for="h-start">From</label>
+              <input type="date" id="h-start" class="field-input" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="h-end">To</label>
+              <input type="date" id="h-end" class="field-input" />
+            </div>
+          </div>
+          <div class="filter-actions">
+            <button class="btn btn-primary btn-sm" id="btn-filter">Filter</button>
+            <button class="btn btn-ghost btn-sm" id="btn-filter-clear">Show All</button>
+          </div>
+        </div>
+
+        <div id="history-loading" class="loader-wrap hidden">
+          <div class="spinner"></div>
+        </div>
+        <div id="history-empty" class="empty-state hidden">
+          <div class="empty-icon">☰</div>
+          <div>No entries found for this range.</div>
+        </div>
+        <div id="history-list" class="entry-list"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-rates">
+      <div class="panel-inner">
+        <div class="section-header">
+          <h2 class="section-title">Rates Configuration</h2>
+          <p class="section-desc">Set private, public, and commission rates for each field.</p>
+        </div>
+
+        <div id="rates-loading" class="loader-wrap">
+          <div class="spinner"></div>
+        </div>
+
+        <form id="form-rates" novalidate style="display:none;">
+          <div id="rates-fields-container"></div>
+
+          <div id="rates-global-error" class="alert-error hidden"></div>
+          <div id="rates-success" class="alert-success hidden"></div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="btn-save-rates">
+              <span class="btn-text">Save Rates</span>
+              <span class="btn-loader hidden"></span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="modal-overlay">
+  <div class="modal" id="modal-entry-detail">
+    <div class="modal-header">
+      <div class="modal-title">Entry Detail</div>
+      <button class="modal-close" id="btn-modal-close">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body-content"></div>
+    <div class="modal-footer">
+      <button class="btn btn-danger btn-sm" id="btn-delete-entry">Delete Entry</button>
+      <button class="btn btn-ghost btn-sm" id="btn-modal-cancel">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
